@@ -2,17 +2,16 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
 {
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    ./services/matrix-synapse.nix
+    ./services/mautrix-whatsapp.nix
+    ./services/mautrix-telegram.nix
+    ./services/mautrix-instagram.nix
     ../../profiles/nixos/base.nix
   ];
 
@@ -58,6 +57,23 @@
 
   environment.enableAllTerminfo = true;
 
+  # Decrypted at activation into /run/agenix using this host's
+  # /etc/ssh/ssh_host_ed25519_key. Never enters the Nix store. Each is owned by
+  # the service that reads it, since both are read by a hardened unit running as
+  # its own user rather than by root.
+  age.secrets = {
+    matrix-synapse-secrets = {
+      file = ./secrets/matrix-synapse-secrets.age;
+      owner = "matrix-synapse";
+      group = "matrix-synapse";
+    };
+    mautrix-telegram-env = {
+      file = ./secrets/mautrix-telegram-env.age;
+      owner = "mautrix-telegram";
+      group = "mautrix-telegram";
+    };
+  };
+
   # List packages installed in system profile.
   environment.systemPackages = with pkgs; [
     vim
@@ -66,6 +82,16 @@
   # Sandy Bridge is old enough that the shipped CPU microcode has known errata
   # fixed only by a runtime update.
   hardware.cpu.intel.updateMicrocode = true;
+
+  # Every mautrix bridge links libolm, which nixpkgs marks insecure: its known
+  # vulnerabilities are side-channel attacks on the Olm/Megolm implementation,
+  # i.e. they are reachable only through end-to-end encryption. The bridges here
+  # all run with encryption disabled (see ./services/mautrix-whatsapp.nix), so
+  # the library is linked but never called. Turning E2EE on for any bridge makes
+  # this line load-bearing again and it should be reconsidered then — the Go
+  # bridges can be built with `withGoolm = true` to drop libolm entirely, though
+  # upstream calls that implementation experimental.
+  nixpkgs.config.permittedInsecurePackages = [ "olm-3.2.16" ];
 
   # List services that you want to enable:
 

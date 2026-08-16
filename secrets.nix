@@ -22,10 +22,21 @@ let
 
   # Hosts
   nixbox = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBjdRZjNrHS7+RHKNR24Nl6KIqXBcTBXxHzgyb9l7khA";
+
+  nixos = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMAS14zTzzItANzLDheEVGuqI8jb/fSQXCmX7LiFJPSr kasada@nixos";
 in
 {
   "hosts/nixbox/secrets/wireguard-nixbox-private.age".publicKeys = [
     kasada
     nixbox
+  ];
+
+  "hosts/nixos/secrets/matrix-synapse-secrets.age".publicKeys = [
+    kasada
+    nixos
+  ];
+  "hosts/nixos/secrets/mautrix-telegram-env.age".publicKeys = [
+    kasada
+    nixos
   ];
 }
