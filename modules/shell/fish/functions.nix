@@ -38,12 +38,12 @@
           set template rust
         case c cpp c++ c-cpp
           set template c-cpp
-        case lua
+        case lua hugo
           # Not in the-nix-way; served from this flake's own templates output.
           set repo "$NIX_FLAKE"
-          set template lua
+          set template "$argv[1]"
         case '*'
-          echo "devinit: unknown target '$argv[1]' (try: python, go, rust, c, lua, or no arg)" >&2
+          echo "devinit: unknown target '$argv[1]' (try: python, go, rust, c, lua, hugo, or no arg)" >&2
           return 1
       end
 

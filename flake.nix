@@ -235,5 +235,10 @@
         path = ./templates/lua;
         description = "Lua devShell: lua, luarocks, lua-language-server, stylua, luacheck";
       };
+
+      templates.hugo = {
+        path = ./templates/hugo;
+        description = "Hugo devShell: hugo, go, git, dart-sass, gopls, golangci-lint";
+      };
     };
 }
