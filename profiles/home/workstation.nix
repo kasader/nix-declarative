@@ -5,6 +5,7 @@
   imports = [ ../../modules ];
 
   custom = {
+    documents.enable = true;
     fonts.enable = true;
     fun.enable = true;
     media.enable = true;

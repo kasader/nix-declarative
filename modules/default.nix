@@ -39,6 +39,7 @@
     ./media
     ./fun
     ./files
+    ./documents
     ./services
   ];
 }

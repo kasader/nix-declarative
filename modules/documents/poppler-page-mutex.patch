@@ -1,0 +1,31 @@
+--- a/glib/poppler-page.cc
++++ b/glib/poppler-page.cc
+@@ -22,6 +22,7 @@
+ 
+ #include "config.h"
+ #include <cmath>
++#include <new>
+ 
+ #ifndef __GI_SCANNER__
+ #    include <GlobalParams.h>
+@@ -85,6 +86,8 @@
+     page->text.reset();
+ 
+     /* page->page is owned by the document */
++
++    page->mutex.~mutex();
+ 
+     G_OBJECT_CLASS(poppler_page_parent_class)->finalize(object);
+ }
+@@ -1134,7 +1137,10 @@
+     g_object_class_install_property(G_OBJECT_CLASS(klass), PROP_LABEL, g_param_spec_string("label", "Page Label", "The label of the page", nullptr, G_PARAM_READABLE));
+ }
+ 
+-static void poppler_page_init(PopplerPage * /*page*/) { }
++static void poppler_page_init(PopplerPage *page)
++{
++    new (&page->mutex) std::mutex();
++}
+ 
+ /**
+  * poppler_page_get_link_mapping:
