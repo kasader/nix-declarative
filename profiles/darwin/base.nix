@@ -52,6 +52,14 @@
     };
   };
 
+  system.activationScripts.postActivation.text = ''
+    if [ -d /Library/Developer/CommandLineTools ] \
+       && [ "$(/usr/bin/xcode-select -p 2>/dev/null)" != /Library/Developer/CommandLineTools ]; then
+      echo "pinning xcode-select to the Command Line Tools" >&2
+      /usr/bin/xcode-select --switch /Library/Developer/CommandLineTools
+    fi
+  '';
+
   # nix-darwin's home-manager integration (useUserPackages) installs into this
   # user's profile, so the user must be declared at the system layer. System
   # activation runs as root; primaryUser scopes user-level options (Homebrew) to

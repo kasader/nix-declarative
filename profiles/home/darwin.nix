@@ -12,6 +12,8 @@
   # This is platform *glue*, not a toggleable capability, which is why it lives in
   # the profile rather than as a category module under modules/.
 
+  home.sessionVariables.SDKROOT = "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk";
+
   # Spotlight/Launchpad won't index symlinks into /nix/store, so the apps Home
   # Manager links under "Home Manager Apps" never show up in the launcher.
   # Re-create each as a real macOS alias, which does get indexed.
