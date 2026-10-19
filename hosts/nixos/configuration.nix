@@ -8,6 +8,7 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    ./services/tailscale.nix
     ./services/matrix-synapse.nix
     ./services/mautrix-whatsapp.nix
     ./services/mautrix-telegram.nix

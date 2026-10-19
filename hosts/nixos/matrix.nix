@@ -2,9 +2,9 @@
 # a module — the files under ./services read it with `import`, so it must never
 # appear in an `imports` list.
 #
-# Same reasoning as nixbox's tunnel.nix: these values are repeated by four
-# services, and a bridge pointed at a domain the homeserver does not answer to
-# fails as a permission error at runtime, not as a build error.
+# These values are repeated by four services, and a bridge pointed at a domain
+# the homeserver does not answer to fails as a permission error at runtime, not
+# as a build error.
 let
   # Baked into every user and room ID this server ever mints, and unchangeable
   # afterwards — which is why it is a domain I own rather than a .vpn or .local

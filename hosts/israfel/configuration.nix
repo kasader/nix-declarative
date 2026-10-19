@@ -9,6 +9,9 @@
 
   nixpkgs.hostPlatform = "aarch64-darwin";
 
+  # TODO: setup tail-scale stuff
+  services.tailscale.enable = true;
+
   # Host-specific Homebrew lists. The enable + onActivation policy is baseline
   # (profiles/darwin/base.nix); israfel brings its own taps and casks.
   homebrew = {

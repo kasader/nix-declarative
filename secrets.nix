@@ -21,16 +21,9 @@ let
   kasada = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGTzdbcvGlOFncCHcBN91i/JvY1X9YBmj1ZNhbElfv+e sasha@diarkis.io";
 
   # Hosts
-  nixbox = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBjdRZjNrHS7+RHKNR24Nl6KIqXBcTBXxHzgyb9l7khA";
-
   nixos = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAh2WJRYU3U1Ypk2m5+dDJgbFsdqGleewFCzCTfpuzFg root@nixos";
 in
 {
-  "hosts/nixbox/secrets/wireguard-nixbox-private.age".publicKeys = [
-    kasada
-    nixbox
-  ];
-
   "hosts/nixos/secrets/matrix-synapse-secrets.age".publicKeys = [
     kasada
     nixos

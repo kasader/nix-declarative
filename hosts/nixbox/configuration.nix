@@ -1,17 +1,11 @@
 { pkgs, ... }:
 {
-  # NixOS system entry for nixbox — a headless Linode VPS. The home side is wired
-  # in flake.nix via integrated home-manager (which imports ./home.nix). The
-  # services this box actually runs live in ./services.nix.
+  # NixOS system entry for nixbox
   #
   # Anything already provided by profiles/nixos/base.nix (fish login shell, the
   # kasada account, locale/timezone, flakes) is deliberately not restated here.
-  # The services list doubles as the index of what this box actually runs; the
-  # tunnel facts they share live in ./tunnel.nix.
   imports = [
     ./hardware-configuration.nix
-    ./services/wireguard.nix
-    ./services/dnsmasq.nix
     ../../profiles/nixos/base.nix
   ];
 
@@ -47,12 +41,6 @@
   ];
 
   security.sudo.wheelNeedsPassword = false;
-
-  # Decrypted at activation into /run/agenix using this host's
-  # /etc/ssh/ssh_host_ed25519_key. Never enters the Nix store.
-  age.secrets = {
-    wireguard-nixbox-private.file = ./secrets/wireguard-nixbox-private.age;
-  };
 
   # Server-side diagnostics, on top of base.nix's git/vim. enableAllTerminfo so
   # sessions from arbitrary terminal emulators render correctly over SSH.
