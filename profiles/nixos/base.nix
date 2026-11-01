@@ -45,6 +45,8 @@
     # manage it declaratively (hashedPasswordFile) once secrets are wired up.
   };
 
+  services.tailscale.enable = true;
+
   # Minimal system-level packages; the bulk lives in home-manager.
   environment.systemPackages = with pkgs; [
     git
