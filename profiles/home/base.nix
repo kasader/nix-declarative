@@ -47,6 +47,7 @@
     sessionVariables = {
       EDITOR = "nvim";
       MANWIDTH = "100";
+      BLOCK_SIZE = "human-readable";
     };
 
     # Per-language install dirs (Go GOBIN, cargo CARGO_INSTALL_ROOT) target
