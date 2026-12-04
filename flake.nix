@@ -121,19 +121,21 @@
         };
     in
     {
-      nixosConfigurations.ramiel = mkHost {
-        isDarwin = false;
-        hostDir = ./hosts/ramiel;
-      };
+      nixosConfigurations = {
+        ramiel = mkHost {
+          isDarwin = false;
+          hostDir = ./hosts/ramiel;
+        };
 
-      nixosConfigurations.nixbox = mkHost {
-        isDarwin = false;
-        hostDir = ./hosts/nixbox;
-      };
+        nixbox = mkHost {
+          isDarwin = false;
+          hostDir = ./hosts/nixbox;
+        };
 
-      nixosConfigurations.nixos = mkHost {
-        isDarwin = false;
-        hostDir = ./hosts/nixos;
+        nixos = mkHost {
+          isDarwin = false;
+          hostDir = ./hosts/nixos;
+        };
       };
 
       darwinConfigurations.israfel = mkHost {
